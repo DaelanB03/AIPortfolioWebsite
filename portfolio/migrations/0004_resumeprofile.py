@@ -15,7 +15,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(default='Daelan Barker', max_length=120)),
-                ('hero_title', models.CharField(default='Interview-ready summary of AI, Python, and Django work.', max_length=180)),
+                ('hero_title', models.CharField(default='A concise look at my AI, Python, and Django experience.', max_length=180)),
                 ('summary', models.TextField(default='Entry-level AI and Python developer focused on Django applications, AI-assisted workflows, automation, and clear technical communication.')),
                 ('technical_strengths', models.TextField(default='Python, Django, SQLite, HTML/CSS, Bootstrap, scikit-learn, LangChain, n8n, Google AI Studio, prompt design, CRUD workflows, authentication, data storytelling.')),
                 ('selected_projects', models.TextField(default='Built a Django portfolio with database-backed project case studies.\nCreated a Campus SkillSwap marketplace with user accounts and skill listings.\nDeveloped AI workflow projects using chatbot, agent, automation, and media tools.', help_text='One project highlight per line.')),

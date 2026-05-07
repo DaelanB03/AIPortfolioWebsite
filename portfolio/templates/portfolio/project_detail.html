@@ -1,10 +1,10 @@
 ﻿{% extends "portfolio/base.html" %}
 {% load static %}
-{% block title %}{{ project.title }} | AI Portfolio{% endblock %}
+{% block title %}{{ project.title }} | Daelan Barker{% endblock %}
 {% block content %}
 <section class="page-hero project-hero">
     <div class="container">
-        <p class="eyebrow">{{ project.get_category_display }} Case Study</p>
+        <p class="eyebrow">{{ project.get_category_display }} Project</p>
         <h1>{{ project.title }}</h1>
         <p class="lead">{{ project.summary }}</p>
         <div class="d-flex flex-wrap gap-2 mt-4">
@@ -16,11 +16,11 @@
     <div class="row g-5">
         <div class="col-lg-8">
             <div class="case-section">
-                <h2>Business Problem</h2>
+                <h2>Why I Built It</h2>
                 <p>{{ project.business_problem }}</p>
             </div>
             <div class="case-section">
-                <h2>Project Description</h2>
+                <h2>What It Does</h2>
                 <p>{{ project.description }}</p>
             </div>
             {% if project.slug == "n8n-agent-workflow-project" %}
@@ -127,11 +127,11 @@
                 </ul>
             </div>
             <div class="case-section">
-                <h2>My Role / Contribution</h2>
+                <h2>My Contribution</h2>
                 <p>{{ project.contribution }}</p>
             </div>
             <div class="case-section">
-                <h2>Biggest Challenge</h2>
+                <h2>What Took Some Work</h2>
                 <p>{{ project.challenges }}</p>
             </div>
             <div class="case-section">

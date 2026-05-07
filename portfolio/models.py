@@ -92,7 +92,7 @@ class ResumeProfile(models.Model):
     name = models.CharField(max_length=120, default="Daelan Barker")
     hero_title = models.CharField(
         max_length=180,
-        default="Interview-ready summary of AI, Python, and Django work.",
+        default="A concise look at my AI, Python, and Django experience.",
     )
     summary = models.TextField(
         default="Entry-level AI and Python developer focused on Django applications, AI-assisted workflows, automation, and clear technical communication."
@@ -133,11 +133,11 @@ class AboutProfile(models.Model):
     )
     story_heading = models.CharField(max_length=120, default="My Story")
     story_paragraph_one = models.TextField(
-        default="I use Python, Django, AI agents, and automation tools to build useful systems that solve clear problems. This portfolio is organized around interview storytelling: what was built, why it mattered, what tradeoffs came up, and what I learned."
+        default="I use Python, Django, AI agents, and automation tools to build useful systems that solve clear problems. This portfolio brings together what I built, why it mattered, the tradeoffs that came up, and what I learned."
     )
     story_paragraph_two = models.TextField(
         blank=True,
-        default="Across the course, my work moved from individual scripts and experiments into fuller applications: chatbots, LangChain agents, n8n workflows, media generation, machine learning notebooks, and a multi-page Django app.",
+        default="My work has grown from individual scripts and experiments into fuller applications: chatbots, LangChain agents, n8n workflows, media generation, machine learning notebooks, and a multi-page Django app.",
     )
     note_heading = models.CharField(max_length=120, default="How I Explain My Work")
     note_text = models.TextField(

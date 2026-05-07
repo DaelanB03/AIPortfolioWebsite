@@ -31,7 +31,7 @@ class PortfolioPageTests(TestCase):
     def test_project_detail_loads(self):
         response = self.client.get(self.project.get_absolute_url())
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Business Problem")
+        self.assertContains(response, "Why I Built It")
         self.assertContains(response, self.project.title)
 
     def test_project_helpers_parse_lists(self):
