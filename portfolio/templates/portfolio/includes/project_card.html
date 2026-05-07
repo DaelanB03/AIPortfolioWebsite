@@ -1,0 +1,13 @@
+﻿<div class="col-md-6 col-xl-4">
+    <article class="project-card h-100">
+        <div class="visual-chip visual-{{ project.category }}">{{ project.get_category_display }}</div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.summary }}</p>
+        <div class="tool-row">
+            {% for tool in project.tools_list|slice:":3" %}<span>{{ tool }}</span>{% endfor %}
+        </div>
+        <a href="{{ project.get_absolute_url }}" class="stretched-link">View case study</a>
+    </article>
+</div>
+
+

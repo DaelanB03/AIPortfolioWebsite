@@ -1,0 +1,27 @@
+﻿{% extends "portfolio/base.html" %}
+{% block title %}Resume | AI Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Resume</p>
+        <h1>{{ resume_profile.hero_title }}</h1>
+    </div>
+</section>
+<section class="container py-5 resume-layout">
+    <div class="resume-card">
+        <h2>{{ resume_profile.name }}</h2>
+        <p class="lead">{{ resume_profile.summary }}</p>
+        <hr>
+        <h3>Technical Strengths</h3>
+        <p>{{ resume_profile.technical_strengths }}</p>
+        <h3>Work Experience</h3>
+        <ul>
+            {% for project in resume_profile.selected_projects_list %}
+                <li>{{ project }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}
+
+

@@ -1,0 +1,46 @@
+﻿{% extends "portfolio/base.html" %}
+{% block title %}Home | Daelan Barker AI Portfolio{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 reveal">
+                <p class="eyebrow">AI Developer Portfolio</p>
+                <h1>Building practical AI tools that turn messy workflows into clear business value.</h1>
+                <p class="lead mt-4">This portfolio collects chatbot, automation, LangChain, media AI, machine learning, and Django work from the course, framed for a technical mock interview.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-sun btn-lg" href="{% url 'portfolio:projects' %}">View Projects</a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'portfolio:resume' %}">Interview Resume</a>
+                </div>
+            </div>
+            <div class="col-lg-5 reveal delay-1">
+                <div class="hero-card">
+                    <span class="card-kicker">Portfolio Focus</span>
+                    <h2>Django + AI Workflows</h2>
+                    <p>Each project detail page explains the problem, tools, features, contribution, challenge, learning, and business impact.</p>
+                    <div class="metric-grid">
+                        <div><strong>6</strong><span>required projects</span></div>
+                        <div><strong>7</strong><span>core pages</span></div>
+                        <div><strong>2</strong><span>Django models</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="section-heading">
+        <p class="eyebrow dark">Featured Work</p>
+        <h2>Projects ready to discuss in an interview</h2>
+    </div>
+    <div class="row g-4">
+        {% for project in projects %}
+            {% include "portfolio/includes/project_card.html" %}
+        {% empty %}
+            <p>No projects have been added yet. Run migrations and seed data to populate the portfolio.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

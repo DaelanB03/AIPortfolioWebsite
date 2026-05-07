@@ -1,0 +1,165 @@
+﻿{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} | AI Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero project-hero">
+    <div class="container">
+        <p class="eyebrow">{{ project.get_category_display }} Case Study</p>
+        <h1>{{ project.title }}</h1>
+        <p class="lead">{{ project.summary }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            {% for tool in project.tools_list %}<span class="badge rounded-pill text-bg-light">{{ tool }}</span>{% endfor %}
+        </div>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="case-section">
+                <h2>Business Problem</h2>
+                <p>{{ project.business_problem }}</p>
+            </div>
+            <div class="case-section">
+                <h2>Project Description</h2>
+                <p>{{ project.description }}</p>
+            </div>
+            {% if project.slug == "n8n-agent-workflow-project" %}
+                <div class="case-section n8n-gallery-section">
+                    <h2>Workflow Agents</h2>
+                    <div class="n8n-gallery-grid">
+                        <figure class="n8n-gallery-item is-wide">
+                            <div class="n8n-image-frame">
+                                <img src="{% static 'portfolio/img/n8n-orchestrator.png' %}" alt="N8N orchestrator agent workflow">
+                            </div>
+                            <figcaption>Orchestrator</figcaption>
+                        </figure>
+                        <figure class="n8n-gallery-item">
+                            <div class="n8n-image-frame">
+                                <img src="{% static 'portfolio/img/n8n-intake.png' %}" alt="N8N intake agent workflow">
+                            </div>
+                            <figcaption>Intake</figcaption>
+                        </figure>
+                        <figure class="n8n-gallery-item">
+                            <div class="n8n-image-frame">
+                                <img src="{% static 'portfolio/img/n8n-pricing.png' %}" alt="N8N pricing agent workflow">
+                            </div>
+                            <figcaption>Pricing</figcaption>
+                        </figure>
+                        <figure class="n8n-gallery-item">
+                            <div class="n8n-image-frame">
+                                <img src="{% static 'portfolio/img/n8n-scheduling.png' %}" alt="N8N scheduling agent workflow">
+                            </div>
+                            <figcaption>Scheduling</figcaption>
+                        </figure>
+                        <figure class="n8n-gallery-item">
+                            <div class="n8n-image-frame">
+                                <img src="{% static 'portfolio/img/n8n-comms.png' %}" alt="N8N communications agent workflow">
+                            </div>
+                            <figcaption>Comms</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            {% endif %}
+            {% if project.slug == "langchain-agent-project" %}
+                <div class="case-section langchain-preview-section">
+                    <h2>Assistant Preview</h2>
+                    <figure class="langchain-preview-frame">
+                        <img src="{% static 'portfolio/img/langchain-weather-assistant.png' %}" alt="Terminal screenshot of a LangChain weather assistant conversation">
+                    </figure>
+                </div>
+            {% endif %}
+            {% if project.slug == "google-ai-studio-media-project" %}
+                <div class="case-section media-gallery-section">
+                    <h2>Generated Media</h2>
+                    <div class="media-gallery-grid">
+                        <figure class="media-gallery-item logo-first">
+                            <div class="media-image-frame">
+                                <img src="{% static 'portfolio/img/google-ai-jump-start-logo.png' %}" alt="Jump Start Powered Flight logo">
+                            </div>
+                        </figure>
+                        <figure class="media-gallery-item">
+                            <div class="media-image-frame">
+                                <img src="{% static 'portfolio/img/google-ai-jump-start-shoes.png' %}" alt="Jump Start branded athletic shoes">
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            {% endif %}
+            {% if project.slug == "machine-learning-project-scikit-learn" %}
+                <div class="case-section ml-gallery-section">
+                    <h2>Model Results</h2>
+                    <div class="ml-gallery-grid">
+                        <figure class="ml-gallery-item">
+                            <div class="ml-image-frame">
+                                <img src="{% static 'portfolio/img/ml-actual-vs-predicted-mpg.png' %}" alt="Scatter plot comparing actual MPG to predicted MPG">
+                            </div>
+                        </figure>
+                        <figure class="ml-gallery-item is-wide">
+                            <div class="ml-image-frame">
+                                <img src="{% static 'portfolio/img/ml-weight-vs-mpg.png' %}" alt="Scatter plot showing vehicle weight compared with MPG">
+                            </div>
+                        </figure>
+                        <figure class="ml-gallery-item">
+                            <div class="ml-image-frame">
+                                <img src="{% static 'portfolio/img/ml-confusion-matrix.png' %}" alt="Confusion matrix for handwritten digit classification">
+                            </div>
+                        </figure>
+                        <figure class="ml-gallery-item is-wide">
+                            <div class="ml-image-frame">
+                                <img src="{% static 'portfolio/img/ml-digit-samples.png' %}" alt="Grid of handwritten digit image samples">
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            {% endif %}
+            {% if project.image %}
+                <div class="case-section screenshot-section{% if project.category == "django" %} app-preview-section{% endif %}">
+                    <h2>{% if project.category == "django" %}Application Preview{% else %}Chatbot Preview{% endif %}</h2>
+                    <div class="screenshot-frame">
+                        <img class="case-screenshot" src="{% static project.image %}" alt="{{ project.title }} screenshot">
+                    </div>
+                </div>
+            {% endif %}
+            <div class="case-section">
+                <h2>Key Features</h2>
+                <ul class="feature-list">
+                    {% for feature in project.features_list %}<li>{{ feature }}</li>{% endfor %}
+                </ul>
+            </div>
+            <div class="case-section">
+                <h2>My Role / Contribution</h2>
+                <p>{{ project.contribution }}</p>
+            </div>
+            <div class="case-section">
+                <h2>Biggest Challenge</h2>
+                <p>{{ project.challenges }}</p>
+            </div>
+            <div class="case-section">
+                <h2>What I Learned</h2>
+                <p>{{ project.lessons_learned }}</p>
+            </div>
+        </div>
+        {% if project.slug != "n8n-agent-workflow-project" %}
+            <aside class="col-lg-4">
+                <div class="sticky-panel">
+                    <div class="mock-visual visual-{{ project.category }}">
+                        <span>{{ project.get_category_display }}</span>
+                        <strong>{{ project.title }}</strong>
+                    </div>
+                    <h3>Links</h3>
+                    {% if project.github_link or project.demo_link %}
+                        <div class="d-grid gap-2">
+                            {% if project.github_link %}<a class="btn btn-dark" href="{{ project.github_link }}">GitHub</a>{% endif %}
+                            {% if project.demo_link %}<a class="btn btn-outline-dark" href="{{ project.demo_link }}">Demo</a>{% endif %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Demo or GitHub link can be added from the Django admin.</p>
+                    {% endif %}
+                </div>
+            </aside>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+

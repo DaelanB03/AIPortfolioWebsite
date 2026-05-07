@@ -1,0 +1,19 @@
+﻿{% extends "portfolio/base.html" %}
+{% block title %}Projects | AI Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h1>Six required projects, each framed as a case study.</h1>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row g-4">
+        {% for project in projects %}
+            {% include "portfolio/includes/project_card.html" %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

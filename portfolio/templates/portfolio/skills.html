@@ -1,0 +1,30 @@
+﻿{% extends "portfolio/base.html" %}
+{% block title %}Skills | AI Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Skills</p>
+        <h1>A practical skill map backed by course projects.</h1>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row g-4">
+        {% for category, skills in grouped_skills.items %}
+            <div class="col-lg-6">
+                <div class="skill-group">
+                    <h2>{{ category }}</h2>
+                    {% for skill in skills %}
+                        <div class="skill-item">
+                            <div class="d-flex justify-content-between"><strong>{{ skill.name }}</strong><span>{{ skill.confidence }}%</span></div>
+                            <div class="progress"><div class="progress-bar" style="width: {{ skill.confidence }}%"></div></div>
+                            <p>{{ skill.evidence }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+

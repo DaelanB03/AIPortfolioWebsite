@@ -1,0 +1,33 @@
+﻿{% extends "portfolio/base.html" %}
+{% block title %}Contact | AI Portfolio{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Let's talk through the work.</h1>
+    </div>
+</section>
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="contact-card">
+                <h2>Contact Information</h2>
+                {% if contact_profile.email %}
+                    <p>Email: <a href="mailto:{{ contact_profile.email }}">{{ contact_profile.email }}</a></p>
+                {% endif %}
+                {% if contact_profile.github_url %}
+                    <p>GitHub: <a href="{{ contact_profile.github_url }}" target="_blank" rel="noreferrer">{{ contact_profile.github_url }}</a></p>
+                {% endif %}
+                {% if contact_profile.linkedin_url %}
+                    <p>LinkedIn: <a href="{{ contact_profile.linkedin_url }}" target="_blank" rel="noreferrer">{{ contact_profile.linkedin_url }}</a></p>
+                {% endif %}
+                {% if not contact_profile.email and not contact_profile.github_url and not contact_profile.linkedin_url %}
+                    <p class="text-muted">Add your email and links from the Django admin.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
